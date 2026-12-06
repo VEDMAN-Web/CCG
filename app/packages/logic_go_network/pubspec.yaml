@@ -1,0 +1,8 @@
+name: logic_go_network
+description: Small HTTP client used by CCG (replaces the old private LogicGo package with the same API).
+publish_to: 'none'
+version: 1.0.0
+environment:
+  sdk: ^3.7.0
+dependencies:
+  dio: ^5.4.0
