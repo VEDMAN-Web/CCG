@@ -12,7 +12,7 @@ bool isPremium = true;
 
 late RestClient restClient;
 // const baseUrl = "http://139.59.36.221:8090/api/v1";
-const baseUrl = String.fromEnvironment('API_BASE_URL', defaultValue: 'http://139.59.67.2:8090/api/v1');
+const baseUrl = String.fromEnvironment('API_BASE_URL', defaultValue: 'http://143.244.141.17:8090/api/v1');
 String token = '';
 
 String searchUrl(String query) => "https://www.pricecharting.com/api/products?t=$priceApiKey&q=$query";
