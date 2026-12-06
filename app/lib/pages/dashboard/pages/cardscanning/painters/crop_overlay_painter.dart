@@ -55,7 +55,7 @@ class CropOverlayPainter extends CustomPainter {
     canvas.drawRect(
       displayRect,
       Paint()
-        ..color = Colors.deepPurpleAccent
+        ..color = const Color(0xFF5B8CFF)
         ..style = PaintingStyle.stroke
         ..strokeWidth = 3,
     );

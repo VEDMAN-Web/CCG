@@ -54,7 +54,7 @@ class SecondStageCropOverlay extends StatelessWidget {
         ),
         _corner(
           _toDisplay(Offset(outerGuideRect.left, outerGuideRect.top)),
-          const Color(0xFF7B61FF),
+          const Color(0xFF5B8CFF),
           (d) {
             onOuterChanged(
               Rect.fromLTRB(
@@ -74,7 +74,7 @@ class SecondStageCropOverlay extends StatelessWidget {
         ),
         _corner(
           _toDisplay(Offset(outerGuideRect.right, outerGuideRect.top)),
-          const Color(0xFF7B61FF),
+          const Color(0xFF5B8CFF),
           (d) {
             onOuterChanged(
               Rect.fromLTRB(
@@ -94,7 +94,7 @@ class SecondStageCropOverlay extends StatelessWidget {
         ),
         _corner(
           _toDisplay(Offset(outerGuideRect.right, outerGuideRect.bottom)),
-          const Color(0xFF7B61FF),
+          const Color(0xFF5B8CFF),
           (d) {
             onOuterChanged(
               Rect.fromLTRB(
@@ -114,7 +114,7 @@ class SecondStageCropOverlay extends StatelessWidget {
         ),
         _corner(
           _toDisplay(Offset(outerGuideRect.left, outerGuideRect.bottom)),
-          const Color(0xFF7B61FF),
+          const Color(0xFF5B8CFF),
           (d) {
             onOuterChanged(
               Rect.fromLTRB(
@@ -140,7 +140,7 @@ class SecondStageCropOverlay extends StatelessWidget {
             ),
           ),
           Icons.keyboard_arrow_up,
-          const Color(0xFF7B61FF),
+          const Color(0xFF5B8CFF),
           (d) {
             onOuterChanged(
               Rect.fromLTRB(
@@ -163,7 +163,7 @@ class SecondStageCropOverlay extends StatelessWidget {
             ),
           ),
           Icons.keyboard_arrow_down,
-          const Color(0xFF7B61FF),
+          const Color(0xFF5B8CFF),
           (d) {
             onOuterChanged(
               Rect.fromLTRB(
@@ -186,7 +186,7 @@ class SecondStageCropOverlay extends StatelessWidget {
             ),
           ),
           Icons.keyboard_arrow_left,
-          const Color(0xFF7B61FF),
+          const Color(0xFF5B8CFF),
           (d) {
             onOuterChanged(
               Rect.fromLTRB(
@@ -209,7 +209,7 @@ class SecondStageCropOverlay extends StatelessWidget {
             ),
           ),
           Icons.keyboard_arrow_right,
-          const Color(0xFF7B61FF),
+          const Color(0xFF5B8CFF),
           (d) {
             onOuterChanged(
               Rect.fromLTRB(

@@ -3900,7 +3900,7 @@ class _HomePageState extends State<HomePage> {
                         case 'SGC':
                           return Colors.green.withValues(alpha: 0.95);
                         case 'CGC':
-                          return Colors.purple.withValues(alpha: 0.95);
+                          return const Color(0xFF1F5BFF).withValues(alpha: 0.95);
                         case 'TAG':
                           return Colors.red.withValues(alpha: 0.95);
                         default:
@@ -4045,7 +4045,7 @@ class _HomePageState extends State<HomePage> {
                         case 'SGC':
                           return Colors.green.withValues(alpha: 0.95);
                         case 'CGC':
-                          return Colors.purple.withValues(alpha: 0.95);
+                          return const Color(0xFF1F5BFF).withValues(alpha: 0.95);
                         case 'TAG':
                           return Colors.red.withValues(alpha: 0.95);
                         default:
@@ -4345,7 +4345,7 @@ class _HomePageState extends State<HomePage> {
           'company': 'CGC',
           'grade': controller.frontCGCGrade!,
           'logo': AppAssets.imgCgc,
-          'color': Colors.purple,
+          'color': const Color(0xFF1F5BFF),
         });
       }
       if (controller.frontTagGrade != null &&
@@ -4391,7 +4391,7 @@ class _HomePageState extends State<HomePage> {
           'company': 'CGC',
           'grade': controller.backCGCGrade!,
           'logo': AppAssets.imgCgc,
-          'color': Colors.purple,
+          'color': const Color(0xFF1F5BFF),
         });
       }
       if (controller.backTagGrade != null &&
@@ -4449,7 +4449,7 @@ class _HomePageState extends State<HomePage> {
           'company': 'CGC',
           'grade': controller.frontCGCGrade!,
           'logo': AppAssets.imgCgc,
-          'color': Colors.purple,
+          'color': const Color(0xFF1F5BFF),
         });
       }
       if (controller.frontTagGrade != null &&
@@ -4495,7 +4495,7 @@ class _HomePageState extends State<HomePage> {
           'company': 'CGC',
           'grade': controller.backCGCGrade!,
           'logo': AppAssets.imgCgc,
-          'color': Colors.purple,
+          'color': const Color(0xFF1F5BFF),
         });
       }
       if (controller.backTagGrade != null &&

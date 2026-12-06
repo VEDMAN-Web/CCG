@@ -66,7 +66,7 @@ class GuideBoxesPainter extends CustomPainter {
     canvas.drawRect(
       outer,
       Paint()
-        ..color = const Color(0xFF7B61FF)
+        ..color = const Color(0xFF5B8CFF)
         ..style = PaintingStyle.stroke
         ..strokeWidth = 2.5,
     );
