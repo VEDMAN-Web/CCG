@@ -56,9 +56,10 @@ const loginByApple = {
 
 const loginByGoogle = {
   body: Joi.object({
-    email: Joi.string().required(),
-    fullname: Joi.string().required(),
-    profileImage: Joi.string().optional(),
+    idToken: Joi.string().required(),
+    email: Joi.string().optional().allow(""),
+    fullname: Joi.string().optional().allow(""),
+    profileImage: Joi.string().optional().allow(""),
   }),
 };
 

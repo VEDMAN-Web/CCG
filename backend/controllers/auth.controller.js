@@ -7,7 +7,7 @@ import { StatusCodes } from "http-status-codes";
 import userService from "../services/user.service.js";
 import emailService from "../services/email.service.js";
 import jwt from "jsonwebtoken";
-import admin from "../firebase/config.firebase.js";
+import { verifyFirebaseToken } from "../firebase/config.firebase.js";
 import Collection from "../models/collection.model.js";
 
 // For verify token
@@ -353,7 +353,20 @@ const resetPassword = async (req, res) => {
 // For google login/registration
 const loginByGoogle = async (req, res) => {
   try {
-    const { email, fullname, profileImage } = req.body;
+    // Trust only what Firebase signed, never an email typed into the request.
+    const decoded = await verifyFirebaseToken(req.body.idToken);
+    if (!decoded?.email || decoded.email_verified === false) {
+      return apiResponse({
+        res,
+        statusCode: StatusCodes.UNAUTHORIZED,
+        status: false,
+        message: "Google sign-in could not be verified. Please try again.",
+        data: null,
+      });
+    }
+    const email = decoded.email.toLowerCase();
+    const fullname = req.body.fullname || decoded.name || email.split("@")[0];
+    const profileImage = req.body.profileImage || decoded.picture;
 
     let user = await userService.findOne({ email, isDeleted: false });
 
@@ -424,9 +437,11 @@ const loginByApple = async (req, res) => {
   try {
     const { token } = req.body;
 
-    const decodedToken = jwt.decode(token, { complete: true });
+    // Check the Firebase signature instead of just reading the token.
+    const verified = await verifyFirebaseToken(token);
+    const decodedToken = verified ? { payload: verified } : null;
 
-    if (!decodedToken) {
+    if (!decodedToken?.payload?.email) {
       return apiResponse({
         res,
         statusCode: StatusCodes.UNAUTHORIZED,
@@ -435,7 +450,6 @@ const loginByApple = async (req, res) => {
       });
     }
 
-    console.log("decodedToken.payload", decodedToken.payload)
 
     const { email, sub: appleId } = decodedToken.payload;
 

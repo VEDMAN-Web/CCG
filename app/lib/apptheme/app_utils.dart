@@ -139,15 +139,20 @@ const guestFreeScans = 3;
 
 Future<bool> isLoggedIn() async => await PrefManager().getBoolData(key: isLoginKey);
 
-/// Returns true (and counts the scan) while the guest still has free scans.
-/// Returns false and explains why once they are used up.
+/// True while the guest still has free scans; explains why once they are used up.
+/// Opening the camera does not use a scan: only a finished result does.
 Future<bool> useGuestScan() async {
-  final pref = PrefManager();
-  final used = int.tryParse(await pref.getStringData(key: guestScanCountKey) ?? '') ?? 0;
+  final used = int.tryParse(await PrefManager().getStringData(key: guestScanCountKey) ?? '') ?? 0;
   if (used >= guestFreeScans) {
     showToast(message: "You've used your $guestFreeScans free scans. Sign in free to keep scanning.");
     return false;
   }
-  await pref.setStringData(key: guestScanCountKey, value: '${used + 1}');
   return true;
+}
+
+/// Counts one finished guest scan.
+Future<void> countGuestScan() async {
+  final pref = PrefManager();
+  final used = int.tryParse(await pref.getStringData(key: guestScanCountKey) ?? '') ?? 0;
+  await pref.setStringData(key: guestScanCountKey, value: '${used + 1}');
 }

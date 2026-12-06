@@ -1119,6 +1119,7 @@ class ManualGradeController extends GetxController {
   Future<void> startCreateCardProcessInIsolate() async {
     // CCG guest mode: results are shown, saving needs an account.
     if (!await isLoggedIn()) {
+      await countGuestScan();
       setLoader(false);
       showToast(message: "Sign in to save this scan to your collection.");
       return;

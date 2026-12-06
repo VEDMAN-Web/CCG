@@ -32,7 +32,12 @@ void main() async {
     await NetworkConnectionService().init();
   }
   MobileAds.instance.initialize();
-  final isLightMode = await PrefManager().getBoolData(key: isLightModeKey);
+  // CCG is white & blue by default; dark only if the user picked it in Settings.
+  final prefs = PrefManager();
+  await prefs.init();
+  final isLightMode = PrefManager.sharedPreferences.containsKey(isLightModeKey)
+      ? await prefs.getBoolData(key: isLightModeKey)
+      : true;
   final isLogin = await PrefManager().getBoolData(key: isLoginKey);
   await RevenueCatService.initRevenueCat();
   try {

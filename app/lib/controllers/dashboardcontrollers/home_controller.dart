@@ -1789,6 +1789,7 @@ class HomeController extends GetxController {
   Future<void> startCreateCardProcessInIsolate() async {
     // CCG guest mode: show results, but only signed-in users save to the server.
     if (!await app_utils.isLoggedIn()) {
+      await app_utils.countGuestScan();
       percentage.value = 100;
       setLoader(false);
       isApiCompleted.value = true;

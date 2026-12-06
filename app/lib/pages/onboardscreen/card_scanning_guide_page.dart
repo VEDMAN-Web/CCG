@@ -41,6 +41,7 @@ class _CardScanningGuidePageState extends State<CardScanningGuidePage> {
   void _checkAndShowVideoDialog() async {
     // Only show video dialog if showVideoOnFirstVisit is true
     if (!widget.showVideoOnFirstVisit) return;
+    if ((widget.guidVideoUrl ?? "").trim().isEmpty) return; // no video set
 
     final pref = PrefManager();
     bool hasSeenVideo = await pref.getBoolData(key: hasSeenVideoDialog);
@@ -114,43 +115,45 @@ class _CardScanningGuidePageState extends State<CardScanningGuidePage> {
         centerTitle: true,
 
         actions: [
-          GestureDetector(
-            onTap: () {
-              showDialog(
-                context: context,
-                builder:
-                    (context) =>
-                        YouTubeVideoDialog(videoUrl: widget.guidVideoUrl ?? ""),
-              );
-            },
-            child: Container(
-              height: 45.h,
-              width: 45.w,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color:
-                    isDarkMode()
-                        ? AppColors.black1E1E1E
-                        : AppColors.whiteFAFAFA,
-                border: Border.all(
+          if ((widget.guidVideoUrl ?? "").trim().isNotEmpty)
+            GestureDetector(
+              onTap: () {
+                showDialog(
+                  context: context,
+                  builder:
+                      (context) => YouTubeVideoDialog(
+                        videoUrl: widget.guidVideoUrl ?? "",
+                      ),
+                );
+              },
+              child: Container(
+                height: 45.h,
+                width: 45.w,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
                   color:
                       isDarkMode()
-                          ? AppColors.grey2A2A2A
-                          : AppColors.greyEBEBEB,
+                          ? AppColors.black1E1E1E
+                          : AppColors.whiteFAFAFA,
+                  border: Border.all(
+                    color:
+                        isDarkMode()
+                            ? AppColors.grey2A2A2A
+                            : AppColors.greyEBEBEB,
+                  ),
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      CupertinoIcons.videocam_fill,
+                      color: AppColors.primaryPurple,
+                      size: 28,
+                    ),
+                  ],
                 ),
               ),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    CupertinoIcons.videocam_fill,
-                    color: AppColors.primaryPurple,
-                    size: 28,
-                  ),
-                ],
-              ),
             ),
-          ),
           SizedBox(width: 20),
         ],
       ),

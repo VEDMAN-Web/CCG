@@ -1216,19 +1216,31 @@ class _HomePageState extends State<HomePage> {
                       Center(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          mainAxisAlignment: MainAxisAlignment.start,
                           children: [
                             const BannerAdsWidget(adLbl: homeBannerAd),
+                            SizedBox(height: 28.h),
                             Padding(
                               padding: EdgeInsets.symmetric(horizontal: 20.w),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(
-                                    welcomeBack.tr,
-                                    style: AppTextStyle.regular16(
-                                      color: isDarkMode() ? const Color(0xFF9AA6BD) : AppColors.slate,
+                                  FutureBuilder<bool>(
+                                    future: PrefManager().getBoolData(
+                                      key: isLoginKey,
                                     ),
+                                    builder:
+                                        (context, snap) => Text(
+                                          snap.data == true
+                                              ? welcomeBack.tr
+                                              : 'Welcome!',
+                                          style: AppTextStyle.regular16(
+                                            color:
+                                                isDarkMode()
+                                                    ? const Color(0xFF9AA6BD)
+                                                    : AppColors.slate,
+                                          ),
+                                        ),
                                   ),
                                   Text(
                                     'Know the grade\nbefore you submit.',
@@ -1238,7 +1250,10 @@ class _HomePageState extends State<HomePage> {
                                       height: 1.15,
                                       letterSpacing: -0.5,
                                       fontWeight: FontWeight.w600,
-                                      color: isDarkMode() ? AppColors.whiteColor : AppColors.ink,
+                                      color:
+                                          isDarkMode()
+                                              ? AppColors.whiteColor
+                                              : AppColors.ink,
                                     ),
                                   ),
                                   SizedBox(height: 8.h),
@@ -1256,7 +1271,8 @@ class _HomePageState extends State<HomePage> {
                                     onTap: () async {
                                       bool isLogin = await PrefManager()
                                           .getBoolData(key: isLoginKey);
-                                      if (isLogin == true || await useGuestScan()) {
+                                      if (isLogin == true ||
+                                          await useGuestScan()) {
                                         bool hasSeen = await PrefManager()
                                             .getBoolData(key: hasSeenScanGuide);
                                         if (hasSeen == true) {
@@ -1324,7 +1340,9 @@ class _HomePageState extends State<HomePage> {
       decoration: BoxDecoration(
         color: dark ? const Color(0xFF121A2B) : AppColors.whiteColor,
         borderRadius: BorderRadius.circular(24.r),
-        border: Border.all(color: dark ? const Color(0xFF26324A) : AppColors.line),
+        border: Border.all(
+          color: dark ? const Color(0xFF26324A) : AppColors.line,
+        ),
       ),
       padding: EdgeInsets.all(20.r),
       child: Column(
@@ -1347,37 +1365,49 @@ class _HomePageState extends State<HomePage> {
                               fontFamily: 'SpaceGrotesk',
                               fontSize: 21.sp,
                               fontWeight: FontWeight.w600,
-                              color: dark ? AppColors.whiteColor : AppColors.ink,
+                              color:
+                                  dark ? AppColors.whiteColor : AppColors.ink,
                             ),
                           ),
                         ),
                         GetBuilder<HomeController>(
-                          builder: (homeController) => GetBuilder<IapController>(
-                            builder: (iapController) {
-                              final label = !isPremium || iapController.isSubscribed
-                                  ? 'Pro'
-                                  : homeController.hasFreeAccess.value
-                                      ? 'Free trial'
-                                      : 'Trial ended';
-                              final ended = label == 'Trial ended';
-                              return Container(
-                                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
-                                decoration: BoxDecoration(
-                                  color: ended ? AppColors.grade7Bg : AppColors.blueTint,
-                                  borderRadius: BorderRadius.circular(10.r),
-                                ),
-                                child: Text(
-                                  label,
-                                  style: TextStyle(
-                                    fontFamily: 'IBMPlexSans',
-                                    fontSize: 12.sp,
-                                    fontWeight: FontWeight.w600,
-                                    color: ended ? AppColors.grade7Fg : AppColors.bluePressed,
-                                  ),
-                                ),
-                              );
-                            },
-                          ),
+                          builder:
+                              (homeController) => GetBuilder<IapController>(
+                                builder: (iapController) {
+                                  final label =
+                                      !isPremium || iapController.isSubscribed
+                                          ? 'Pro'
+                                          : homeController.hasFreeAccess.value
+                                          ? 'Free trial'
+                                          : 'Trial ended';
+                                  final ended = label == 'Trial ended';
+                                  return Container(
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: 10.w,
+                                      vertical: 5.h,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color:
+                                          ended
+                                              ? AppColors.grade7Bg
+                                              : AppColors.blueTint,
+                                      borderRadius: BorderRadius.circular(10.r),
+                                    ),
+                                    child: Text(
+                                      label,
+                                      style: TextStyle(
+                                        fontFamily: 'IBMPlexSans',
+                                        fontSize: 12.sp,
+                                        fontWeight: FontWeight.w600,
+                                        color:
+                                            ended
+                                                ? AppColors.grade7Fg
+                                                : AppColors.bluePressed,
+                                      ),
+                                    ),
+                                  );
+                                },
+                              ),
                         ),
                       ],
                     ),
@@ -1400,13 +1430,21 @@ class _HomePageState extends State<HomePage> {
               color: AppColors.primaryColor,
               borderRadius: BorderRadius.circular(16.r),
               boxShadow: [
-                BoxShadow(color: AppColors.primaryColor.withValues(alpha: 0.28), blurRadius: 18, offset: const Offset(0, 8)),
+                BoxShadow(
+                  color: AppColors.primaryColor.withValues(alpha: 0.28),
+                  blurRadius: 18,
+                  offset: const Offset(0, 8),
+                ),
               ],
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Icon(Icons.center_focus_strong_rounded, color: Colors.white, size: 22),
+                const Icon(
+                  Icons.center_focus_strong_rounded,
+                  color: Colors.white,
+                  size: 22,
+                ),
                 SizedBox(width: 10.w),
                 Text(
                   'Start scan',
@@ -2769,7 +2807,13 @@ class _HomePageState extends State<HomePage> {
                                     ? const Color(0xFF26324A)
                                     : AppColors.whiteColor,
                             borderRadius: BorderRadius.circular(10),
-                            boxShadow: const [BoxShadow(color: Color(0x1F0B1220), blurRadius: 3, offset: Offset(0, 1))],
+                            boxShadow: const [
+                              BoxShadow(
+                                color: Color(0x1F0B1220),
+                                blurRadius: 3,
+                                offset: Offset(0, 1),
+                              ),
+                            ],
                           ),
                           indicatorSize: TabBarIndicatorSize.tab,
                           tabs: [
@@ -3483,7 +3527,9 @@ class _HomePageState extends State<HomePage> {
   /// CCG metric row: label + value; ratios like "52/48" also get a bar with a centre marker.
   Widget gradeWidget({required String title, required String value}) {
     final dark = isDarkMode();
-    final m = RegExp(r'^\s*([0-9]+(?:\.[0-9]+)?)\s*/\s*([0-9]+(?:\.[0-9]+)?)\s*$').firstMatch(value);
+    final m = RegExp(
+      r'^\s*([0-9]+(?:\.[0-9]+)?)\s*/\s*([0-9]+(?:\.[0-9]+)?)\s*$',
+    ).firstMatch(value);
     double? share;
     if (m != null) {
       final a = double.parse(m.group(1)!), b = double.parse(m.group(2)!);
@@ -3499,7 +3545,9 @@ class _HomePageState extends State<HomePage> {
             children: [
               Text(
                 title,
-                style: AppTextStyle.regular16(color: dark ? const Color(0xFF9AA6BD) : AppColors.slate),
+                style: AppTextStyle.regular16(
+                  color: dark ? const Color(0xFF9AA6BD) : AppColors.slate,
+                ),
               ),
               Text(
                 value,
@@ -3517,35 +3565,51 @@ class _HomePageState extends State<HomePage> {
             SizedBox(
               height: 16,
               child: LayoutBuilder(
-                builder: (context, c) => Stack(
-                  alignment: Alignment.centerLeft,
-                  children: [
-                    Container(
-                      height: 10,
-                      decoration: BoxDecoration(
-                        color: dark ? const Color(0xFF1A2438) : AppColors.blueTint,
-                        borderRadius: BorderRadius.circular(5),
-                      ),
-                    ),
-                    TweenAnimationBuilder<double>(
-                      tween: Tween(begin: 0, end: share!.clamp(0.0, 1.0)),
-                      duration: Duration(milliseconds: MediaQuery.of(context).disableAnimations ? 0 : 800),
-                      curve: Curves.easeOutCubic,
-                      builder: (_, v, __) => Container(
-                        width: c.maxWidth * v,
-                        height: 10,
-                        decoration: const BoxDecoration(
-                          color: AppColors.primaryColor,
-                          borderRadius: BorderRadius.horizontal(left: Radius.circular(5)),
+                builder:
+                    (context, c) => Stack(
+                      alignment: Alignment.centerLeft,
+                      children: [
+                        Container(
+                          height: 10,
+                          decoration: BoxDecoration(
+                            color:
+                                dark
+                                    ? const Color(0xFF1A2438)
+                                    : AppColors.blueTint,
+                            borderRadius: BorderRadius.circular(5),
+                          ),
                         ),
-                      ),
+                        TweenAnimationBuilder<double>(
+                          tween: Tween(begin: 0, end: share!.clamp(0.0, 1.0)),
+                          duration: Duration(
+                            milliseconds:
+                                MediaQuery.of(context).disableAnimations
+                                    ? 0
+                                    : 800,
+                          ),
+                          curve: Curves.easeOutCubic,
+                          builder:
+                              (_, v, __) => Container(
+                                width: c.maxWidth * v,
+                                height: 10,
+                                decoration: const BoxDecoration(
+                                  color: AppColors.primaryColor,
+                                  borderRadius: BorderRadius.horizontal(
+                                    left: Radius.circular(5),
+                                  ),
+                                ),
+                              ),
+                        ),
+                        Positioned(
+                          left: c.maxWidth / 2 - 1,
+                          child: Container(
+                            width: 2,
+                            height: 16,
+                            color: dark ? AppColors.whiteColor : AppColors.ink,
+                          ),
+                        ),
+                      ],
                     ),
-                    Positioned(
-                      left: c.maxWidth / 2 - 1,
-                      child: Container(width: 2, height: 16, color: dark ? AppColors.whiteColor : AppColors.ink),
-                    ),
-                  ],
-                ),
               ),
             ),
           ],
@@ -3901,7 +3965,9 @@ class _HomePageState extends State<HomePage> {
                         case 'SGC':
                           return Colors.green.withValues(alpha: 0.95);
                         case 'CGC':
-                          return const Color(0xFF1F5BFF).withValues(alpha: 0.95);
+                          return const Color(
+                            0xFF1F5BFF,
+                          ).withValues(alpha: 0.95);
                         case 'TAG':
                           return Colors.red.withValues(alpha: 0.95);
                         default:
@@ -4046,7 +4112,9 @@ class _HomePageState extends State<HomePage> {
                         case 'SGC':
                           return Colors.green.withValues(alpha: 0.95);
                         case 'CGC':
-                          return const Color(0xFF1F5BFF).withValues(alpha: 0.95);
+                          return const Color(
+                            0xFF1F5BFF,
+                          ).withValues(alpha: 0.95);
                         case 'TAG':
                           return Colors.red.withValues(alpha: 0.95);
                         default:
@@ -5375,5 +5443,3 @@ GetBuilder<HomeController> collectionListDialog(BuildContext context) {
     },
   );
 }
-
-

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:card_centering/apiservice/api_service.dart';
 import 'package:card_centering/apptheme/app_extension.dart';
 import 'package:card_centering/apptheme/app_strings.dart';
+import 'package:card_centering/prefmanage/pref_manage.dart';
 import 'package:card_centering/model/profilemodel/profile_model.dart';
 import 'package:card_centering/model/response_model.dart';
 import 'package:card_centering/widgets/common_widgets.dart';
@@ -245,6 +246,7 @@ class ProfileController extends GetxController {
 
   //Fetch User Profile
   Future<void> fetchUserProfileApi() async {
+    if (!await PrefManager().getBoolData(key: isLoginKey)) return; // guest
     isShowLoader.value = true;
     try {
       ResponseModel response = await ApiService.getUerProfileApi();

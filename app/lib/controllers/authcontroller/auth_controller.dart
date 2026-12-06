@@ -501,7 +501,9 @@ class AuthController extends GetxController {
 
       if (userCredential != null) {
         // final loginRequestBody = {"token": googleAuth?.idToken.toString()};
+        final idToken = await userCredential?.user?.getIdToken() ?? '';
         final loginRequestBody = {
+          "idToken": idToken,
           "email": userCredential?.user?.email ?? '',
           "fullname": userCredential?.user?.displayName ?? '',
           "profileImage": userCredential?.user?.photoURL ?? '',
