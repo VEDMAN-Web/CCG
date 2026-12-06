@@ -40,8 +40,14 @@ New endpoints: `GET /api/v1/card-detect/stats` (collection summary) and `GET /ap
 - Home: new scan card with animated scan line and clear "Start scan" button.
 - Result: ratios shown with bars and a centre marker; segmented Front/Back tabs.
 - Collection: summary card (cards, est. PSA 10s, est. value, grade mix) from the new `/stats` endpoint; hidden if the server doesn't have it yet.
+- Guest mode: 3 free scans without an account (`useGuestScan` in `lib/apptheme/app_utils.dart`); saving to Collection asks to sign in. Backend `/calculate-card-grade/check` accepts guests (`optionalToken`), history saved for signed-in users only.
+- Pro screen: buys the selected plan; a yearly plan appears automatically when RevenueCat's current offering has an annual package. Removed the false "Save 25%" and "No credit card" claims.
 - Removed copyrighted Pokémon card images (sign-in, onboarding, placeholder) and replaced them with an original card graphic.
 - API keys moved out of code into `env.json` (Ximilar, PriceCharting, Hugging Face, API base URL).
+
+## Tests
+
+- `cd app/packages/logic_go_network && dart test` (network layer: 5 tests).
 
 ## Still to do before launch
 
@@ -50,8 +56,8 @@ New endpoints: `GET /api/v1/card-detect/stats` (collection summary) and `GET /ap
 3. **HTTPS for the backend.** The API still runs on plain `http://139.59.67.2:8090`. Put it behind a domain with HTTPS, then set `API_BASE_URL` in `env.json`.
 4. **Release signing.** Android release builds still use the debug key (`android/app/build.gradle.kts`).
 5. **AdMob.** Replace Google's test ad IDs with real ones.
-6. **Free plan rule.** The app currently gives 7 days free after sign-up, then the paywall. The design proposed "3 scans a month"; the backend `/usage` endpoint is ready if you switch.
-7. **Guest scanning** (scan before sign-up) from the design is not wired yet; the app still asks to sign in before scanning.
-8. **Yearly plan** needs a new product in the stores and RevenueCat.
+6. **Free plan rule.** Guests: 3 scans. Signed-in users: 7 days free, then the paywall. The backend `/usage` endpoint is ready if you later want "3 scans a month" instead.
+7. **Yearly plan:** create the yearly product in Play Console / App Store Connect and add it as the annual package in RevenueCat's current offering. No app change needed.
+8. **Translations:** the new English wording (guest button, Pro screen) still needs updating in Spanish, Japanese and Chinese.
 9. **iOS build** on a Mac, then test on a real iPhone.
 10. Test the scanner on real Android phones with real cards.
