@@ -407,8 +407,8 @@ class SettingScreen extends StatelessWidget {
                                                   BorderRadius.circular(18.r),
                                               gradient: const LinearGradient(
                                                 colors: [
-                                                  Color(0xFF5B49D0),
-                                                  Color(0xFF7B3FE4),
+                                                  Color(0xFF1F5BFF),
+                                                  Color(0xFF1846CC),
                                                 ],
                                                 begin: Alignment.topLeft,
                                                 end: Alignment.bottomRight,
@@ -422,7 +422,7 @@ class SettingScreen extends StatelessWidget {
                                                 ),
                                               ],
                                               border: Border.all(
-                                                color: Color(0xFF6C58E0),
+                                                color: Color(0xFF1F5BFF),
                                                 width: 1.0,
                                               ),
                                             ),

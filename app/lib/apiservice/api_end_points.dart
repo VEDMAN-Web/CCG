@@ -71,9 +71,6 @@ Future<Map<String, String>> requestHeader(
   APIType apiType, {
   bool? passRefreshToken,
 }) async {
-  debugPrint(
-    'bearer token == ${await PrefManager().getStringData(key: accessToken)}',
-  );
   return {
     if (apiType == APIType.protected)
       RequestHeaderKey.authorization:

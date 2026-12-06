@@ -95,9 +95,13 @@ class SettingController extends GetxController {
   }
 
   Future<void> getThemeMode() async {
-    isLightMode = await PrefManager().getBoolData(key: isLightModeKey);
+    final prefs = PrefManager();
+    await prefs.init();
+    // White & blue unless the user turned dark mode on.
+    isLightMode = PrefManager.sharedPreferences.containsKey(isLightModeKey)
+        ? await prefs.getBoolData(key: isLightModeKey)
+        : true;
     update();
-    debugPrint("isLightMode ==== $isLightMode");
   }
 
   Future<void> getUserData() async {
