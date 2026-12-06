@@ -4,6 +4,23 @@ import { v4 as uuidv4 } from "uuid";
 import mime from "mime-types";
 import helper from "../helper/common.helper.js";
 import sharp from "sharp";
+import fs from "fs/promises";
+import path from "path";
+
+// When DigitalOcean Spaces keys are not set, photos are kept on this server's disk
+// (UPLOAD_DIR, default ../uploads) and served at <SERVER_URL>/uploads/...
+const spacesKey = config.cloud.digitalocean.credentials.accessKeyId;
+export const useLocalStorage = !spacesKey || spacesKey === "not_set";
+export const uploadDir = process.env.UPLOAD_DIR || path.resolve(process.cwd(), "..", "uploads");
+
+const saveLocal = async (file, folder) => {
+  const dir = path.join(uploadDir, folder || "misc");
+  await fs.mkdir(dir, { recursive: true });
+  const name = `${uuidv4()}.jpg`;
+  const buffer = await sharp(file.buffer).rotate().resize(1600, 1600, { fit: "inside", withoutEnlargement: true }).jpeg({ quality: 85 }).toBuffer();
+  await fs.writeFile(path.join(dir, name), buffer);
+  return `${config.server_url}/uploads/${folder || "misc"}/${name}`;
+};
 
 const getFileExt = (imageData) => {
   const fileExtensionMapping = {
@@ -39,6 +56,7 @@ const s3Client = new S3({
 
 // Upload File
 const uploadFile = async (file, folder = "", ACL = "public-read") => {
+  if (useLocalStorage) return saveLocal(file, folder);
   const prefix = `${config.cloud.digitalocean.rootDirname}/${folder}`;
   const uuid = uuidv4();
   const extension = mime.extension(file.mimetype);
@@ -66,6 +84,11 @@ const updateFile = async ({ url, mimetype, buffer, ACL = "public-read" }) => {
 
 // Delete File
 const deleteFile = async ({ url }) => {
+  if (url && url.includes("/uploads/")) {
+    const rel = url.split("/uploads/")[1];
+    if (rel && !rel.includes("..")) await fs.unlink(path.join(uploadDir, rel)).catch(() => {});
+    return url;
+  }
   const fileKey = helper.extractFileKey(url);
   await s3Client.send(new DeleteObjectCommand({Bucket: config.cloud.digitalocean.bucketName,Key: fileKey}));
   return url;

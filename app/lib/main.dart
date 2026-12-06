@@ -1,6 +1,3 @@
-import 'package:card_centering/apptheme/theme_data.dart';
-import 'package:card_centering/localization/localization.dart';
-import 'package:card_centering/prefmanage/pref_manage.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
@@ -8,106 +5,52 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart';
-import 'package:internet_connection_checker/internet_connection_checker.dart';
-import 'package:logic_go_network/network/rest_client.dart';
 
-import 'apptheme/app_constants.dart';
-import 'apptheme/app_strings.dart';
+import 'ccg/core/purchases.dart';
+import 'ccg/core/session.dart';
+import 'ccg/core/theme.dart';
+import 'ccg/ui/start.dart';
 import 'firebase_options.dart';
-import 'firebaseservice/remote_config_service.dart';
-import 'inapppurchase/revenue_cat_purchase_service.dart';
-import 'networkservice/network_service.dart';
-import 'pages/splash_screen.dart';
+import 'localization/localization.dart';
 
-bool? subActive;
-void main() async {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
+    statusBarColor: Colors.transparent,
+    statusBarIconBrightness: Brightness.dark,
+    systemNavigationBarColor: Colors.white,
+    systemNavigationBarIconBrightness: Brightness.dark,
+  ));
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  bool isNetworkConnected =
-      await InternetConnectionChecker.instance.hasConnection;
-  if (isNetworkConnected) {
-    await RemoteConfigService().initialize();
-    await NetworkConnectionService().init();
-  }
-  MobileAds.instance.initialize();
-  // CCG is white & blue by default; dark only if the user picked it in Settings.
-  final prefs = PrefManager();
-  await prefs.init();
-  final isLightMode = PrefManager.sharedPreferences.containsKey(isLightModeKey)
-      ? await prefs.getBoolData(key: isLightModeKey)
-      : true;
-  final isLogin = await PrefManager().getBoolData(key: isLoginKey);
-  await RevenueCatService.initRevenueCat();
-  try {
-    FlutterError.onError = (errorDetails) {
-      FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails);
-    };
-    PlatformDispatcher.instance.onError = (error, stack) {
-      FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
-      return true;
-    };
-  } catch (e) {
-    debugPrint('Crashlytics Error ${e.toString()}');
-  }
-
-  restClient = RestClient(
-    baseUrl: baseUrl,
-    token: token,
-    connectionTO: 30000,
-    receiveTO: 30000,
-  );
-
-  runApp(MyApp(isLightMode: isLightMode, isLogin: isLogin));
+  FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
+  PlatformDispatcher.instance.onError = (error, stack) {
+    FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+    return true;
+  };
+  await Session.init();
+  Pro.init(); // no need to wait: it updates the Pro flag in the background
+  runApp(const CcgApp());
 }
 
-class MyApp extends StatefulWidget {
-  final bool isLightMode;
-  final bool isLogin;
-
-  const MyApp({super.key, required this.isLightMode, required this.isLogin});
-
-  @override
-  State<MyApp> createState() => _MyAppState();
-}
-
-class _MyAppState extends State<MyApp> {
-  String langCode = "";
-  String countryCode = "";
-
-  @override
-  void initState() {
-    getLanguage();
-    super.initState();
-  }
-
-  Future<void> getLanguage() async {
-    langCode = await PrefManager().getStringData(key: languageCode) ?? "en";
-    countryCode = await PrefManager().getStringData(key: contCode) ?? "US";
-
-    await Get.updateLocale(Locale(langCode, countryCode));
-  }
+class CcgApp extends StatelessWidget {
+  const CcgApp({super.key});
 
   @override
   Widget build(BuildContext context) {
+    // ScreenUtil + translations are kept for the camera screens, which use them.
     return ScreenUtilInit(
       designSize: const Size(430, 932),
       minTextAdapt: true,
-      splitScreenMode: true,
       child: GetMaterialApp(
-        title: appName,
+        title: 'CCG',
         debugShowCheckedModeBanner: false,
-        darkTheme: darkTheme,
-        themeMode: widget.isLightMode ? ThemeMode.light : ThemeMode.dark,
-        theme: lightTheme,
+        theme: ccgTheme(),
+        themeMode: ThemeMode.light,
         translations: Localization(),
-        locale: Locale(
-          langCode.isNotEmpty ? langCode : "en",
-          countryCode.isNotEmpty ? countryCode : 'US',
-        ),
-        home: SplashScreen(isLogin: widget.isLogin),
-        // home: widget.isLogin ? const DashboardScreen() : const AuthScreen(),
+        locale: const Locale('en', 'US'),
+        fallbackLocale: const Locale('en', 'US'),
+        home: const StartGate(),
       ),
     );
   }

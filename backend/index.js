@@ -1,6 +1,8 @@
 import express from "express";
 import cors from "cors";
 import config from "./config/config.js";
+import path from "path";
+import { uploadDir } from "./services/file.upload.service.js";
 import connectDB from "./config/db.config.js";
 import morgan from "morgan";
 import http from "http";
@@ -19,6 +21,8 @@ connectDB();
 // middleware
 app.use(morgan("dev"));
 app.use(express.json());
+app.use("/uploads", express.static(uploadDir, { maxAge: "30d", index: false }));
+app.use("/legal", express.static(path.resolve(process.cwd(), "legal"), { extensions: ["html"] }));
 app.use(cors({ origin: "*" }));
 
 // Users Routes

@@ -36,7 +36,10 @@ const sendRequestToSupport = async (req, res) => {
       text: `${description}\n\nAttachment: ${fileUrl || 'No attachment provided'}`,
     };
 
-    await transporter.sendMail(mailOptions);
+    // Save the ticket first; email is a bonus when the support mailbox is set up.
+    if (config.nodemailer.supportEmail && config.nodemailer.supportPassword) {
+      transporter.sendMail(mailOptions).catch((e) => console.warn("Support email not sent:", e.message));
+    }
 
     const supportRequest = new SupportRequest({
       email,
