@@ -47,11 +47,11 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyDxVR9NdTa5JWry4ov4SPjr5L8UqJRBfBY',
-    appId: '1:499269900230:android:d88a20e2d7e3e61e8a04c7',
-    messagingSenderId: '499269900230',
-    projectId: 'card-centering-79372',
-    storageBucket: 'card-centering-79372.firebasestorage.app',
+    apiKey: 'AIzaSyA8n7NkSGigwtnIehAWcfOgMYKq5C6PDOA',
+    appId: '1:249878045120:android:201926e7608cf402fde825',
+    messagingSenderId: '249878045120',
+    projectId: 'ccg-card-grading',
+    storageBucket: 'ccg-card-grading.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
