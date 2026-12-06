@@ -107,7 +107,8 @@ const ensureUserId = async (userId, email) => {
 };
 
 const filteredUser = (user) => {
-  const { password, otp, otpExpiresAt, createdAt, updatedAt, expiresIn, otpVerified, isDeleted, isVerified, provider, providerId, role, favoriteCardIds, ...filteredUser } = user.toObject();
+  // createdAt is kept: the app uses it to run the 7-day free trial.
+  const { password, otp, otpExpiresAt, updatedAt, expiresIn, otpVerified, isDeleted, isVerified, provider, providerId, role, favoriteCardIds, ...filteredUser } = user.toObject();
   return filteredUser;
 };
 
