@@ -112,6 +112,9 @@ class RevenueCatService {
       if (offerings.current?.monthly != null) {
         iapController.iapProductsList = [
           offerings.current!.monthly!.storeProduct,
+          // CCG: a yearly plan shows up automatically once it exists in RevenueCat.
+          if (offerings.current?.annual != null)
+            offerings.current!.annual!.storeProduct,
         ];
         monthlyBasePlan = offerings.current?.monthly?.storeProduct;
         // purchases_flutter 10.x dropped `StoreProduct.toJson()`. Use the
@@ -410,8 +413,13 @@ class RevenueCatService {
       // purchases_flutter 10.x: `purchaseStoreProduct` is deprecated and the
       // new `purchase(PurchaseParams)` returns a `PurchaseResult` with the
       // updated `CustomerInfo` on it.
+      // CCG: buy the plan the user selected (monthly or yearly); default monthly.
+      final selected = Get.find<IapController>().iapProductsList.firstWhereOrNull(
+            (p) => p.title == Get.find<IapController>().selectedPlanName,
+          ) ??
+          monthlyBasePlan!;
       final purchaseResult = await Purchases.purchase(
-        PurchaseParams.storeProduct(monthlyBasePlan!),
+        PurchaseParams.storeProduct(selected),
       );
       final CustomerInfo customerInfo = purchaseResult.customerInfo;
 

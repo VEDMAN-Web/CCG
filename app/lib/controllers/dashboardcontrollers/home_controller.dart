@@ -715,10 +715,12 @@ class HomeController extends GetxController {
                 update();
                 if ((createCardData?.id ?? '').isEmpty) {
                   setLoader(false);
-                  showToast(
-                    message:
-                        'Scan the front of the card first, then scan the back again to save.',
-                  );
+                  if (await app_utils.isLoggedIn()) {
+                    showToast(
+                      message:
+                          'Scan the front of the card first, then scan the back again to save.',
+                    );
+                  }
                 } else {
                   await updateCardApi(isBackScan: true);
                 }
@@ -1785,6 +1787,14 @@ class HomeController extends GetxController {
   // }
 
   Future<void> startCreateCardProcessInIsolate() async {
+    // CCG guest mode: show results, but only signed-in users save to the server.
+    if (!await app_utils.isLoggedIn()) {
+      percentage.value = 100;
+      setLoader(false);
+      isApiCompleted.value = true;
+      showToast(message: "Sign in to save this scan to your collection.");
+      return;
+    }
     // Check for cancellation before starting
     if (isCancelled.value) {
       return;
@@ -1952,6 +1962,10 @@ class HomeController extends GetxController {
 
   //Update Card API
   Future<void> updateCardApi({bool? isBackScan}) async {
+    if (!await app_utils.isLoggedIn()) {
+      setLoader(false);
+      return;
+    }
     final priceDetails = {
       "name": selectedCard,
       "ungraded_price": cardInfoData?.loosePrice?.formatPrice() ?? '',

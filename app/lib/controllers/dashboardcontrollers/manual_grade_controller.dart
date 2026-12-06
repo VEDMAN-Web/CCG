@@ -5,6 +5,7 @@ import 'dart:isolate';
 import 'dart:math' as math;
 import 'dart:ui';
 
+import 'package:card_centering/apptheme/app_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -1116,6 +1117,12 @@ class ManualGradeController extends GetxController {
   }
 
   Future<void> startCreateCardProcessInIsolate() async {
+    // CCG guest mode: results are shown, saving needs an account.
+    if (!await isLoggedIn()) {
+      setLoader(false);
+      showToast(message: "Sign in to save this scan to your collection.");
+      return;
+    }
     setLoader(true);
     ReceivePort mainReceivePort = ReceivePort();
 
@@ -1205,6 +1212,10 @@ class ManualGradeController extends GetxController {
 
   //Update Card API
   Future<void> updateCardApi() async {
+    if (!await isLoggedIn()) {
+      setLoader(false);
+      return;
+    }
     setLoader(true);
     final backDetails = {
       "left_right": horizontalCenteringBack,

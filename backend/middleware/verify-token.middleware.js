@@ -47,3 +47,12 @@ export const verifyToken = async (req, res, next) => {
     });
   }
 };
+
+// CCG: lets guests (no token) through so they can see grade estimates before
+// signing up. If a token is sent, it is checked the same way as verifyToken.
+export const optionalToken = async (req, res, next) => {
+  const authHeader = req.headers["authorization"];
+  const token = authHeader && authHeader.split(" ")[1];
+  if (!token || token === "null" || token === "undefined") return next();
+  return verifyToken(req, res, next);
+};

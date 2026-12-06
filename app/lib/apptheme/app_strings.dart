@@ -62,7 +62,7 @@ const pleaseAcceptTheTerms = 'Please Accept The Terms of use and Privacy Policy'
 const pleaseEnterOtp = 'Please Enter OTP';
 const pleaseEnterNewPass = 'Please Enter New Password';
 const newPassAndConfirmNotMatch = 'New Password And Confirm Password Does Not Match';
-const skipLogin = 'Skip Login';
+const skipLogin = 'Try free · no account';
 
 /// AHI THI BAAKI CHHE
 const password = 'Password';
@@ -133,7 +133,7 @@ const tapTheStar = 'Tap the ⭐ to save your favorite cards and scans here.';
 /// paywall screen
 const gradeSmarter = 'Grade Smarter. Your First 3 Scans Are Free.';
 const gradeSmarter1 = 'Grade Smarter. Your First Week Is Free.';
-const noCreditCard = 'No credit card. Instant centering analysis. Try it risk-free.';
+const noCreditCard = '7 days free after you sign up. Cancel anytime in your store account.';
 const proPlan = 'Pro Plan';
 const mostPopular = 'Most Popular';
 const month = 'month';

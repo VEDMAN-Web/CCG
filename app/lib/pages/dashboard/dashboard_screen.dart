@@ -574,7 +574,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           bool isLogin = await PrefManager().getBoolData(
                             key: isLoginKey,
                           );
-                          if (isLogin == true) {
+                          if (isLogin == true || await useGuestScan()) {
                             // showDialog(
                             //   context: context,
                             //   builder: (context) {

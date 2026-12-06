@@ -157,15 +157,26 @@ class _PaywallScreenState extends State<PaywallScreen> {
                       return const SizedBox.shrink(); // Safety check
                     }
                     final iapData = iapController.iapProductsList[index];
+                    // CCG: honest labels: per year for yearly plans, and a
+                    // saving badge only when it can be worked out from real prices.
+                    final isYearly = iapData.subscriptionPeriod == 'P1Y';
+                    final monthly = iapController.iapProductsList.firstWhereOrNull(
+                      (p) => p.subscriptionPeriod == 'P1M',
+                    );
+                    String badge = '';
+                    if (isYearly && monthly != null && monthly.price > 0) {
+                      final pct = (100 * (1 - iapData.price / (monthly.price * 12))).round();
+                      if (pct > 0) badge = 'Save $pct%';
+                    }
                     return _PlanCard(
                       // key: ValueKey(iapData.title), // Add key for better performance
                       title: iapData.title,
                       description: iapData.description,
                       priceString: iapData.priceString,
-                      monthLabel: month.tr,
+                      monthLabel: isYearly ? 'year' : month.tr,
                       isSelected:
                           iapController.selectedPlanName == iapData.title,
-                      saveBadge: save25.tr,
+                      saveBadge: badge,
                       onTap:
                           () => iapController.onPlanSelect(planData: iapData),
                     );

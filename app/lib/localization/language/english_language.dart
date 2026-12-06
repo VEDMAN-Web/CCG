@@ -109,7 +109,7 @@ class EnglishLang {
     // Paywall Screen
     gradeSmarter: 'Grade Smarter. Your First 3 Scans Are Free.',
     gradeSmarter1: 'Grade Smarter. Your First Week Is Free.',
-    noCreditCard: 'No credit card. Instant centering analysis. Try it risk-free.',
+    noCreditCard: '7 days free after you sign up. Cancel anytime in your store account.',
     proPlan: 'Pro Plan',
     mostPopular: 'Most Popular',
     month: 'month',
@@ -412,7 +412,7 @@ class EnglishLang {
     cardCropping: 'Card Cropping',
     doNotCrop: "Don't crop the card partially.",
     cropTheCard: "Crop the card neatly within the frame.",
-    skipLogin : "Skip Login"
+    skipLogin : "Try free · no account"
 
   };
 }

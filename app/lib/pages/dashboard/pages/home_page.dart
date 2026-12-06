@@ -19,6 +19,7 @@ import 'package:card_centering/prefmanage/pref_manage.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
+import 'package:card_centering/apptheme/app_utils.dart' show useGuestScan;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -1255,7 +1256,7 @@ class _HomePageState extends State<HomePage> {
                                     onTap: () async {
                                       bool isLogin = await PrefManager()
                                           .getBoolData(key: isLoginKey);
-                                      if (isLogin == true) {
+                                      if (isLogin == true || await useGuestScan()) {
                                         bool hasSeen = await PrefManager()
                                             .getBoolData(key: hasSeenScanGuide);
                                         if (hasSeen == true) {

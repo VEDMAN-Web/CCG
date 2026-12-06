@@ -300,8 +300,8 @@ const calculateCardGrade = async (req, res) => {
       is_ai_grad_validate = diffLow < 2 && diffHigh < 2;
     }
 
-    // Store in DB
-    await CalculateCardGrade.create({
+    // Store in DB (signed-in users only; guests just get the result)
+    if (req.user?.id) await CalculateCardGrade.create({
       userId: req.user?.id,
       input: { lr: lrRaw, tb: tbRaw, aiGrade: aiGrade ?? null },
       output: {

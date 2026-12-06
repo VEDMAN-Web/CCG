@@ -8,6 +8,7 @@ import 'app_textstyle.dart';
 import '../prefmanage/pref_manage.dart';
 import 'app_strings.dart';
 import 'app_constants.dart';
+import '../widgets/common_widgets.dart' show showToast;
 
 Future<bool> askPermission(PermissionStatus status, String type, {bool? isHome}) async {
   switch (status) {
@@ -97,6 +98,11 @@ Future<bool> hasFreeAccess() async {
     return true;
   }
 
+  // CCG guest mode: guests are limited by their free-scan count instead.
+  if (!await isLoggedIn()) {
+    return true;
+  }
+
   final prefManager = PrefManager();
 
   // Check if user has active subscription/purchase
@@ -122,4 +128,26 @@ Future<bool> hasFreeAccess() async {
   } catch (e) {
     return false; // Invalid date format
   }
+}
+
+
+// ---- CCG guest mode -------------------------------------------------------
+// Guests can scan a few cards before signing up. Saving needs an account.
+
+const guestScanCountKey = "guest_scan_count";
+const guestFreeScans = 3;
+
+Future<bool> isLoggedIn() async => await PrefManager().getBoolData(key: isLoginKey);
+
+/// Returns true (and counts the scan) while the guest still has free scans.
+/// Returns false and explains why once they are used up.
+Future<bool> useGuestScan() async {
+  final pref = PrefManager();
+  final used = int.tryParse(await pref.getStringData(key: guestScanCountKey) ?? '') ?? 0;
+  if (used >= guestFreeScans) {
+    showToast(message: "You've used your $guestFreeScans free scans. Sign in free to keep scanning.");
+    return false;
+  }
+  await pref.setStringData(key: guestScanCountKey, value: '${used + 1}');
+  return true;
 }
