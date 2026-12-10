@@ -200,7 +200,7 @@ class _CollectionTabState extends State<CollectionTab> {
                 )
               else
                 SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
+                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 100),
                   sliver: SliverGrid.builder(
                     itemCount: cards.length,
                     gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2, mainAxisSpacing: 16, crossAxisSpacing: 14, childAspectRatio: 0.6),

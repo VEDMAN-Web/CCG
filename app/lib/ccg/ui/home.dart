@@ -35,7 +35,7 @@ class HomeTab extends StatelessWidget {
           SliverSafeArea(
             bottom: false,
             sliver: SliverPadding(
-              padding: const EdgeInsets.fromLTRB(20, 14, 20, 28),
+              padding: const EdgeInsets.fromLTRB(20, 14, 20, 100),
               sliver: SliverList.list(children: [
                 Row(children: [
                   Image.asset('assets/images/img_logo.png', height: 34),

@@ -8,6 +8,7 @@ import '../core/models.dart';
 import '../core/prices.dart';
 import '../core/theme.dart';
 import 'kit.dart';
+import 'scan_flow.dart';
 
 /// Search box + live results. [onPick] decides what a tap does.
 class CardSearch extends StatefulWidget {
@@ -131,7 +132,7 @@ class _CardSearchState extends State<CardSearch> {
       return const EmptyState(icon: Icons.search_off_rounded, title: 'No cards found', message: 'Check the spelling or add the set name, like "Charizard Base Set".');
     }
     return ListView.separated(
-      padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
+      padding: const EdgeInsets.fromLTRB(20, 4, 20, 100),
       itemCount: _results.length,
       separatorBuilder: (_, __) => const SizedBox(height: 10),
       itemBuilder: (_, i) {
@@ -247,7 +248,7 @@ class PriceDetail extends StatelessWidget {
                     alignment: Alignment.centerLeft,
                     child: FractionallySizedBox(
                       widthFactor: v,
-                      child: Container(height: 26, decoration: BoxDecoration(color: i == entries.length - 1 ? C.green : C.blue, borderRadius: BorderRadius.circular(8))),
+                      child: Container(height: 26, decoration: BoxDecoration(color: entries[i].key == 'PSA 10' ? C.green : C.blue, borderRadius: BorderRadius.circular(8))),
                     ),
                   ),
                 ),
@@ -258,6 +259,8 @@ class PriceDetail extends StatelessWidget {
           ),
         const SizedBox(height: 16),
         Text('Prices from PriceCharting, in US dollars, based on recent sales.', style: T.body(12, color: C.mute)),
+        const SizedBox(height: 24),
+        PrimaryButton('Scan my copy', icon: Icons.document_scanner_rounded, onTap: () => startScan(context)),
       ]),
     );
   }

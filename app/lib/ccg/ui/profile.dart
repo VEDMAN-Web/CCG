@@ -91,7 +91,7 @@ class _ProfileTabState extends State<ProfileTab> {
     final signedIn = Session.isLoggedIn;
     return SafeArea(
       bottom: false,
-      child: ListView(padding: const EdgeInsets.fromLTRB(20, 16, 20, 32), children: [
+      child: ListView(padding: const EdgeInsets.fromLTRB(20, 16, 20, 110), children: [
         Text('Profile', style: T.display(30)),
         const SizedBox(height: 18),
         if (signedIn && u != null)

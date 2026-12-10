@@ -38,7 +38,7 @@ class _ShellState extends State<Shell> {
         child: Scaffold(
           body: IndexedStack(index: tab, children: const [HomeTab(), CollectionTab(), PricesTab(), ProfileTab()]),
           floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-          floatingActionButton: _ScanFab(onTap: () => startScan(context)),
+          floatingActionButton: MediaQuery.viewInsetsOf(context).bottom > 0 ? null : _ScanFab(onTap: () => startScan(context)),
           bottomNavigationBar: _NavBar(tab: tab, onTap: (i) {
             HapticFeedback.selectionClick();
             Shell.tab.value = i;

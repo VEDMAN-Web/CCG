@@ -51,11 +51,16 @@ class _OnboardingState extends State<Onboarding> {
               const SizedBox(width: 8),
               Text('CCG', style: T.display(18)),
               const Spacer(),
-              if (!last)
-                TextButton(
+              Visibility(
+                visible: !last,
+                maintainSize: true,
+                maintainAnimation: true,
+                maintainState: true,
+                child: TextButton(
                   onPressed: () => _page.animateToPage(_slides.length - 1, duration: const Duration(milliseconds: 400), curve: Curves.easeOutCubic),
                   child: Text('Skip', style: T.body(15, color: C.slate, w: FontWeight.w600)),
                 ),
+              ),
             ]),
           ),
           Expanded(
